@@ -7,7 +7,7 @@
 
   <br /><br />
 
-  <img src="https://streak-stats.demolab.com/?user=naviixraj&theme=transparent&hide_border=true&ring=f78166&fire=f78166&currStreakLabel=f78166&sideLabels=f0f6fc&currStreakNum=f0f6fc&sideNums=f0f6fc&dates=8b949e" alt="naviixraj's GitHub Streak" />
+  <img src="https://streak-stats.demolab.com/?user=naviixraj&theme=transparent&hide_border=true&ring=f78166&fire=f78166&currStreakLabel=f78166&sideLabels=f0f6fc&currStreakNum=f0f6fc&sideNums=f0f6fc&dates=8b949e&timezone=Asia%2FKolkata" alt="naviixraj's GitHub Streak" />
 
 </div>
 
