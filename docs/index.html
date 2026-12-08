@@ -285,8 +285,51 @@
       return bestIdx;
     }
 
+    function randomNextMove() {
+      const head = snake[0];
+      const neck = snake[1];
+      const dirs = [
+        { dc: 1, dr: 0 },
+        { dc: -1, dr: 0 },
+        { dc: 0, dr: 1 },
+        { dc: 0, dr: -1 },
+      ];
+      const bodySet = new Set(snake.slice(0, -1).map((s) => `${s.c},${s.r}`));
+      const valid = dirs
+        .map(({ dc, dr }) => ({ c: head.c + dc, r: head.r + dr, dc, dr }))
+        .filter(
+          (p) =>
+            p.c >= 0 &&
+            p.c < cols &&
+            p.r >= 0 &&
+            p.r < ROWS &&
+            !(neck && p.c === neck.c && p.r === neck.r) &&
+            !bodySet.has(`${p.c},${p.r}`)
+        );
+
+      if (valid.length === 0) {
+        // Fallback if trapped: allow any in-bounds neighbor except neck
+        const fallback = dirs
+          .map(({ dc, dr }) => ({ c: head.c + dc, r: head.r + dr }))
+          .filter((p) => p.c >= 0 && p.c < cols && p.r >= 0 && p.r < ROWS && !(neck && p.c === neck.c && p.r === neck.r));
+        return fallback[Math.floor(Math.random() * fallback.length)] || head;
+      }
+
+      // Slight momentum so movement looks smooth & organic rather than jittery
+      if (neck) {
+        const curDc = head.c - neck.c;
+        const curDr = head.r - neck.r;
+        const straight = valid.find((p) => p.dc === curDc && p.dr === curDr);
+        if (straight && Math.random() < 0.6) {
+          return { c: straight.c, r: straight.r };
+        }
+      }
+      const pick = valid[Math.floor(Math.random() * valid.length)];
+      return { c: pick.c, r: pick.r };
+    }
+
     function stepSnake() {
-      if (grid.length === 0 || snake.length === 0 || patrolPath.length === 0) return;
+      if (grid.length === 0 || snake.length === 0) return;
       let nextPos;
       if (mode === "hunt" && targetPath.length > 0) {
         nextPos = targetPath.shift();
@@ -295,16 +338,14 @@
           eatenTotal += Math.max(1, cell.count || 1);
           eatenEl.textContent = eatenTotal;
           spawnParticles(targetCell.c, targetCell.r, "#a78bfa");
-          toastEl.textContent = `Ate ${cell.date} (${cell.count} contribution${cell.count === 1 ? "" : "s"}) — returning to patrol!`;
+          toastEl.textContent = `Ate ${cell.date} (${cell.count} contribution${cell.count === 1 ? "" : "s"}) — roaming randomly!`;
           cell.level = 0;
           targetCell = null;
           mode = "patrol";
-          patrolIdx = (nearestPatrolIndex(nextPos) + 1) % patrolPath.length;
         }
       } else {
         mode = "patrol";
-        nextPos = patrolPath[patrolIdx];
-        patrolIdx = (patrolIdx + 1) % patrolPath.length;
+        nextPos = randomNextMove();
         const cell = grid[nextPos.c][nextPos.r];
         if (cell.level > 0) {
           eatenTotal += cell.count || 1;
