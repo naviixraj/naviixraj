@@ -95,15 +95,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
+      color: var(--purple);
       text-decoration: none;
-      font-size: 20px;
-      line-height: 1;
       transition: color 0.15s ease, transform 0.15s ease;
     }
     .back-arrow:hover {
-      color: var(--purple);
-      transform: translateX(-2px);
+      color: #c4b5fd;
+      transform: translateX(-3px);
     }
     .brand h1 {
       font-size: 22px;
@@ -142,10 +140,13 @@
       font-family: "Inter", sans-serif;
       font-size: 12px;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 10px;
       cursor: pointer;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: border-color 0.2s, color 0.2s, transform 0.15s;
     }
     .btn:hover {
@@ -221,7 +222,9 @@
       <div class="brand">
         <div class="badge-row"><span class="live-dot"></span><span>naviixraj • live calendar</span></div>
         <div class="title-row">
-          <a class="back-arrow" href="https://github.com/naviixraj" title="Back to GitHub Profile" aria-label="Back to GitHub Profile">←</a>
+          <a class="back-arrow" href="https://github.com/naviixraj" title="Back to GitHub Profile" aria-label="Back to GitHub Profile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </a>
           <h1>Interactive Contribution Snake</h1>
         </div>
         <p>Click any green commit box—the snake intercepts it, eats the commit, and returns to random roaming.</p>
@@ -229,7 +232,10 @@
       <div class="controls">
         <div class="stat-pill"><span id="total-label">Loading...</span></div>
         <div class="stat-pill">Eaten: <span class="val" id="eaten-count">0</span></div>
-        <button class="btn" id="reset-btn">Reset</button>
+        <button class="btn" id="reset-btn" title="Reset Grid">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
       </div>
     </div>
 
