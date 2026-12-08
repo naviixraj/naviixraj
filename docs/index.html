@@ -286,6 +286,7 @@
     }
 
     function stepSnake() {
+      if (grid.length === 0 || snake.length === 0 || patrolPath.length === 0) return;
       let nextPos;
       if (mode === "hunt" && targetPath.length > 0) {
         nextPos = targetPath.shift();
@@ -293,7 +294,7 @@
           const cell = grid[targetCell.c][targetCell.r];
           eatenTotal += Math.max(1, cell.count || 1);
           eatenEl.textContent = eatenTotal;
-          spawnParticles(targetCell.c, targetCell.r, "#39d353");
+          spawnParticles(targetCell.c, targetCell.r, "#a78bfa");
           toastEl.textContent = `Ate ${cell.date} (${cell.count} contribution${cell.count === 1 ? "" : "s"}) — returning to patrol!`;
           cell.level = 0;
           targetCell = null;
@@ -318,6 +319,10 @@
     }
 
     function draw() {
+      if (grid.length === 0 || snake.length === 0) {
+        requestAnimationFrame(draw);
+        return;
+      }
       const w = canvas.width / (window.devicePixelRatio || 1);
       const h = canvas.height / (window.devicePixelRatio || 1);
       ctx.clearRect(0, 0, w, h);
@@ -352,9 +357,9 @@
         const y = PAD + seg.r * STEP;
         const t = 1 - i / snake.length;
         const inset = (1 - t) * 2.2;
-        ctx.fillStyle = i === 0 ? "#7ee787" : i < 3 ? "#39d353" : "#26a641";
+        ctx.fillStyle = i === 0 ? "#c4b5fd" : i < 3 ? "#a78bfa" : "#8b5cf6";
         if (i === 0) {
-          ctx.shadowColor = "#39d353";
+          ctx.shadowColor = "#a78bfa";
           ctx.shadowBlur = 10;
         } else {
           ctx.shadowBlur = 0;
