@@ -145,9 +145,9 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/naviixraj/naveen-r/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/naviixraj/naveen-r/output/github-contribution-grid-snake.svg" />
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/naviixraj/naveen-r/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake.svg" />
+    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake-dark.svg" />
   </picture>
 </div>
 
