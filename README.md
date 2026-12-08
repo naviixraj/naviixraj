@@ -1,5 +1,3 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:2ea043&height=120&section=header&animation=fadeIn" alt="Header Wave" />
-
 <div align="center">
 
   <img src="profile/hero.gif" width="380" alt="Naveen Raj" />
@@ -128,7 +126,7 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 
   <br /><br />
 
-  <img src="https://streak-stats.demolab.com/?user=naviixraj&theme=transparent&hide_border=true&ring=f78166&fire=f78166&currStreakLabel=f78166&sideLabels=f0f6fc&currStreakNum=f0f6fc&sideNums=f0f6fc&dates=8b949e&timezone=Asia%2FKolkata" alt="naviixraj's GitHub Streak" />
+  <img src="profile/streak.svg" alt="naviixraj's GitHub Streak" />
 
 </div>
 

@@ -249,10 +249,89 @@ def build_svg(display_name: str, total_contributions: int, days: list[tuple[str,
 """
 
 
+def compute_streak(weeks: list[list[dict]]) -> tuple[int, str, int, str, str, int, str]:
+    """Compute total contributions, current streak, and longest streak from calendar weeks."""
+    all_days = [d for w in weeks for d in w]
+    if not all_days:
+        return 0, "", 0, "", "", 0, ""
+
+    total = sum(d["count"] for d in all_days)
+    first_active = next((d["date"] for d in all_days if d["count"] > 0), all_days[0]["date"])
+
+    # Current streak (walk backwards from today; allow today=0 if yesterday>0)
+    curr_len = 0
+    curr_end = all_days[-1]["date"]
+    idx = len(all_days) - 1
+    if all_days[idx]["count"] == 0 and idx > 0 and all_days[idx - 1]["count"] > 0:
+        idx -= 1
+        curr_end = all_days[idx]["date"]
+    curr_start = curr_end
+    while idx >= 0 and all_days[idx]["count"] > 0:
+        curr_start = all_days[idx]["date"]
+        curr_len += 1
+        idx -= 1
+
+    # Longest streak
+    best_len = 0
+    best_start = all_days[0]["date"]
+    best_end = all_days[0]["date"]
+    run_len = 0
+    run_start = ""
+    for d in all_days:
+        if d["count"] > 0:
+            if run_len == 0:
+                run_start = d["date"]
+            run_len += 1
+            if run_len >= best_len:
+                best_len = run_len
+                best_start = run_start
+                best_end = d["date"]
+        else:
+            run_len = 0
+
+    def fmt(ds: str) -> str:
+        return datetime.strptime(ds, "%Y-%m-%d").strftime("%b %d").replace(" 0", " ")
+
+    first_fmt = datetime.strptime(first_active, "%Y-%m-%d").strftime("%b %d, %Y").replace(" 0", " ")
+    curr_range = f"{fmt(curr_start)} - {fmt(curr_end)}" if curr_len > 0 else "No active streak"
+    best_range = f"{fmt(best_start)} - {fmt(best_end)}" if best_len > 0 else "-"
+    return total, f"{first_fmt} - Present", curr_len, curr_range, best_len, best_range
+
+
+def build_streak_svg(weeks: list[list[dict]]) -> str:
+    """Render a transparent dark-mode SVG streak card matching GitHub Analytics."""
+    total, total_range, curr_len, curr_range, best_len, best_range = compute_streak(weeks)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none">
+  <rect width="495" height="195" rx="4.5" fill="none" />
+  <line x1="165" y1="28" x2="165" y2="170" stroke="#30363d" stroke-width="1" />
+  <line x1="330" y1="28" x2="330" y2="170" stroke="#30363d" stroke-width="1" />
+
+  <!-- Total Contributions -->
+  <text x="82.5" y="78" fill="#f0f6fc" font-size="28" font-weight="700" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">{total:,}</text>
+  <text x="82.5" y="114" fill="#f0f6fc" font-size="13.5" font-weight="600" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">Total Contributions</text>
+  <text x="82.5" y="140" fill="#8b949e" font-size="11.5" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">{total_range}</text>
+
+  <!-- Current Streak -->
+  <circle cx="247.5" cy="70" r="38" stroke="#f78166" stroke-width="5" fill="none" />
+  <circle cx="247.5" cy="32" r="11" fill="#0d1117" />
+  <path d="M247.5 22c0 0 5.5 4.8 5.5 9.2a5.5 5.5 0 1 1-11 0c0-2.1 1-4.3 2.5-6 0 1.8 1.1 2.8 1.9 2.8 0-2.5 1.1-6 1.1-6z" fill="#f78166" />
+  <text x="247.5" y="79" fill="#f0f6fc" font-size="26" font-weight="700" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">{curr_len}</text>
+  <text x="247.5" y="132" fill="#f78166" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">Current Streak</text>
+  <text x="247.5" y="156" fill="#8b949e" font-size="11.5" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">{curr_range}</text>
+
+  <!-- Longest Streak -->
+  <text x="412.5" y="78" fill="#f0f6fc" font-size="28" font-weight="700" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">{best_len}</text>
+  <text x="412.5" y="114" fill="#f0f6fc" font-size="13.5" font-weight="600" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">Longest Streak</text>
+  <text x="412.5" y="140" fill="#8b949e" font-size="11.5" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">{best_range}</text>
+</svg>
+"""
+
+
 def main() -> int:
     username = os.environ.get("GITHUB_USERNAME", "naviixraj")
     token = os.environ.get("GITHUB_TOKEN", "")
     out_path = os.environ.get("OUTPUT_PATH", "profile/activity-graph.svg")
+    streak_path = os.environ.get("STREAK_OUTPUT_PATH", "profile/streak.svg")
     json_path = os.environ.get("JSON_OUTPUT_PATH", "docs/contributions.json")
 
     if not token:
@@ -261,10 +340,15 @@ def main() -> int:
 
     display_name, total_contributions, days, weeks = fetch_contributions(username, token)
     svg = build_svg(display_name, total_contributions, days)
+    streak_svg = build_streak_svg(weeks)
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
+
+    os.makedirs(os.path.dirname(streak_path), exist_ok=True)
+    with open(streak_path, "w", encoding="utf-8") as f:
+        f.write(streak_svg)
 
     os.makedirs(os.path.dirname(json_path), exist_ok=True)
     with open(json_path, "w", encoding="utf-8") as f:
@@ -279,7 +363,7 @@ def main() -> int:
             separators=(",", ":"),
         )
 
-    print(f"Generated {out_path} & {json_path} ({total_contributions} total, {len(days)} days)")
+    print(f"Generated {out_path}, {streak_path} & {json_path} ({total_contributions} total, {len(days)} days)")
     return 0
 
 

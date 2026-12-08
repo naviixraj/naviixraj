@@ -25,7 +25,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&theme=transparent&hide_border=true&include_all_commits=true&count_private=true&number_format=long&title_color=f0f6fc&icon_color=f78166&text_color=c9d1d9&ring_color=f78166
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&theme=transparent&hide_border=true&include_all_commits=true&count_private=true&number_format=long&title_color=f0f6fc&icon_color=f78166&text_color=c9d1d9&ring_color=f78166
           path: profile/stats.svg
           token: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
 
@@ -42,6 +42,7 @@ jobs:
           GITHUB_USERNAME: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           OUTPUT_PATH: profile/activity-graph.svg
+          STREAK_OUTPUT_PATH: profile/streak.svg
           JSON_OUTPUT_PATH: docs/contributions.json
         run: python scripts/generate_graph.py
 
@@ -49,6 +50,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/stats.svg profile/top-langs.svg profile/activity-graph.svg docs/contributions.json
+          git add profile/stats.svg profile/top-langs.svg profile/activity-graph.svg profile/streak.svg docs/contributions.json
           git commit -m "chore: update profile stats svgs" || exit 0
           git push
