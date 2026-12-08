@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="176" viewBox="0 0 416 176" fill="none">
+  <defs>
+    <linearGradient id="topGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f78166" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f78166" stop-opacity="0.1" />
+    </linearGradient>
+    <radialGradient id="cornerAura" cx="0%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#f78166" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#f78166" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="416" height="176" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2" />
+  <rect width="416" height="176" rx="12" fill="url(#cornerAura)" />
+  <rect x="24" y="1" width="140" height="2.5" rx="1.25" fill="url(#topGlow)" />
+
+  <text x="24" y="36" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Segoe UI, Ubuntu, sans-serif">
+    Apex Motors
+  </text>
+
+  <rect x="291.2" y="18" width="100.8" height="22" rx="11" fill="#161b22" stroke="#f78166" stroke-opacity="0.55" stroke-width="1" />
+  <circle cx="303.2" cy="29" r="3.2" fill="#f78166">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <text x="311.2" y="32.5" fill="#f78166" font-size="9.5" font-weight="700" letter-spacing="0.5" font-family="Segoe UI, Ubuntu, sans-serif">
+    3D SHOWROOM
+  </text>
+
+  <text x="24" y="68" fill="#8b949e" font-size="12.5" font-family="Segoe UI, Ubuntu, sans-serif">Interactive 3D automotive showroom with real-time</text>
+  <text x="24" y="86" fill="#8b949e" font-size="12.5" font-family="Segoe UI, Ubuntu, sans-serif">WebGL rendering and scroll-driven camera choreography.</text>
+
+  <rect x="24" y="114" width="53" height="22" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1" /><text x="50.5" y="128.5" fill="#c9d1d9" font-size="10.5" font-weight="500" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">React</text><rect x="85" y="114" width="74" height="22" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1" /><text x="122.0" y="128.5" fill="#c9d1d9" font-size="10.5" font-weight="500" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">Three.js</text><rect x="167" y="114" width="39" height="22" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1" /><text x="186.5" y="128.5" fill="#c9d1d9" font-size="10.5" font-weight="500" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">R3F</text><rect x="214" y="114" width="46" height="22" rx="11" fill="#161b22" stroke="#30363d" stroke-width="1" /><text x="237.0" y="128.5" fill="#c9d1d9" font-size="10.5" font-weight="500" text-anchor="middle" font-family="Segoe UI, Ubuntu, sans-serif">GSAP</text>
+
+  <text x="392" y="160" fill="#f78166" font-size="11" font-weight="600" text-anchor="end" font-family="Segoe UI, Ubuntu, sans-serif">
+    github.com/naviixraj  ?
+  </text>
+</svg>
