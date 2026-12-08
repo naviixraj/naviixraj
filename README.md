@@ -154,5 +154,5 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 ---
 
 <p align="center">
-  <sub>Always shipping clean, scalable, user-first software &nbsp;•&nbsp; Open to collaborations in AI &amp; Full-Stack Engineering</sub>
+  <sub>Created by <b>Naveen Raj</b></sub>
 </p>
