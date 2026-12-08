@@ -4,193 +4,301 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Naveen Raj — Interactive Contribution Snake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
+      --bg: #090c10;
+      --card: rgba(22, 27, 34, 0.82);
+      --surface: #0d1117;
+      --border: rgba(240, 246, 252, 0.1);
       --text: #f0f6fc;
       --muted: #8b949e;
-      --accent: #39d353;
+      --green: #39d353;
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(167, 139, 250, 0.12), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(57, 211, 83, 0.09), transparent 45%),
+        var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 28px 16px;
     }
-    .container {
+    .shell {
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
     }
-    .header {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 22px;
     }
-    .title-wrap h1 {
-      font-size: 20px;
-      font-weight: 700;
+    .brand {
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: var(--purple-soft);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-    .title-wrap p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 4px;
-    }
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      background: var(--bg);
+    .stat-pill {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
+      border-radius: 10px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--text);
-      display: flex;
+      font-family: "JetBrains Mono", monospace;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+    .stat-pill span.val {
+      color: var(--purple);
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: "Inter", sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--purple-soft);
+      color: var(--purple);
     }
     .btn {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 8px;
-      padding: 6px 12px;
+      font-family: "Inter", sans-serif;
       font-size: 12px;
       font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px;
       cursor: pointer;
       text-decoration: none;
-      transition: border-color 0.2s, color 0.2s;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
     }
     .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--purple);
+      color: var(--purple);
+      transform: translateY(-1px);
     }
-    .canvas-wrap {
+    .board {
       position: relative;
-      width: 100%;
-      overflow-x: auto;
-      padding: 12px;
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 16px 18px 14px;
     }
     canvas {
       display: block;
-      margin: 0 auto;
+      width: 100%;
+      height: auto;
       cursor: pointer;
     }
-    .footer {
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(13, 17, 23, 0.96);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+      z-index: 50;
+    }
+    .bottom-bar {
       margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       font-size: 12px;
       color: var(--muted);
     }
-    .toast {
-      color: var(--accent);
-      font-weight: 600;
-      min-height: 18px;
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--purple);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="title-wrap">
-        <h1>🐍 Interactive Contribution Snake</h1>
-        <p>Click any green contribution box—the snake will immediately eat that commit and return to its patrol flow.</p>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge-row"><span class="live-dot"></span><span>naviixraj • live calendar</span></div>
+        <h1>Interactive Contribution Snake</h1>
+        <p>Click any green commit box—the snake intercepts it, eats the commit, and returns to random roaming.</p>
       </div>
-      <div class="stats-bar">
-        <div class="pill"><span class="dot"></span><span id="total-label">Loading...</span></div>
-        <div class="pill">Eaten: <span id="eaten-count" style="color: var(--accent)">0</span></div>
-        <button class="btn" id="reset-btn">Reset Grid</button>
+      <div class="controls">
+        <div class="stat-pill"><span id="total-label">Loading...</span></div>
+        <div class="stat-pill">Eaten: <span class="val" id="eaten-count">0</span></div>
+        <div class="segmented" aria-label="Speed">
+          <button class="seg-btn" data-ms="130">Slow</button>
+          <button class="seg-btn active" data-ms="85">Normal</button>
+          <button class="seg-btn" data-ms="48">Fast</button>
+        </div>
+        <button class="btn" id="pause-btn">Pause</button>
+        <button class="btn" id="reset-btn">Reset</button>
         <a class="btn" href="https://github.com/naviixraj">← Profile</a>
       </div>
     </div>
 
-    <div class="canvas-wrap">
+    <div class="board">
       <canvas id="grid"></canvas>
     </div>
 
-    <div class="footer">
-      <div class="toast" id="toast">Patrolling contribution grid...</div>
-      <div id="hover-info">Hover a cell to inspect date &amp; commits</div>
+    <div class="bottom-bar">
+      <div class="status" id="toast">Roaming contribution grid randomly...</div>
+      <div class="legend">
+        <span>Less</span>
+        <span class="swatch" style="background:#161b22"></span>
+        <span class="swatch" style="background:#0e4429"></span>
+        <span class="swatch" style="background:#006d32"></span>
+        <span class="swatch" style="background:#26a641"></span>
+        <span class="swatch" style="background:#39d353"></span>
+        <span>More</span>
+      </div>
     </div>
   </div>
 
+  <div class="tooltip" id="tooltip"></div>
+
   <script>
     const LEVEL_COLORS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const DAY_LABELS = { 1: "Mon", 3: "Wed", 5: "Fri" };
     const ROWS = 7;
     const CELL = 14;
     const GAP = 3;
     const STEP = CELL + GAP;
-    const PAD = 10;
+    const PAD_LEFT = 34;
+    const PAD_TOP = 24;
+    const PAD_RIGHT = 8;
+    const PAD_BOTTOM = 8;
 
     const canvas = document.getElementById("grid");
     const ctx = canvas.getContext("2d");
     const toastEl = document.getElementById("toast");
-    const hoverEl = document.getElementById("hover-info");
+    const tooltipEl = document.getElementById("tooltip");
     const eatenEl = document.getElementById("eaten-count");
     const totalEl = document.getElementById("total-label");
+    const pauseBtn = document.getElementById("pause-btn");
 
     let cols = 53;
+    let logicalW = 0;
+    let logicalH = 0;
     let grid = [];
     let originalLevels = [];
-    let patrolPath = [];
-    let patrolIdx = 0;
+    let monthHeaders = [];
 
     let snake = [];
     let targetCell = null;
     let targetPath = [];
-    let mode = "patrol"; // "patrol" | "hunt"
+    let mode = "patrol";
     let eatenTotal = 0;
     let particles = [];
     let hoveredCell = null;
-
-    function buildPatrolPath(numCols) {
-      const path = [];
-      for (let c = 0; c < numCols; c++) {
-        if (c % 2 === 0) {
-          for (let r = 0; r < ROWS; r++) path.push({ c, r });
-        } else {
-          for (let r = ROWS - 1; r >= 0; r--) path.push({ c, r });
-        }
-      }
-      return path;
-    }
+    let paused = false;
+    let stepMs = 85;
+    let timerId = null;
 
     function bfsPath(start, goal) {
       const queue = [[start]];
@@ -204,9 +312,7 @@
       while (queue.length > 0) {
         const path = queue.shift();
         const curr = path[path.length - 1];
-        if (curr.c === goal.c && curr.r === goal.r) {
-          return path.slice(1);
-        }
+        if (curr.c === goal.c && curr.r === goal.r) return path.slice(1);
         for (const { dc, dr } of dirs) {
           const nc = curr.c + dc;
           const nr = curr.r + dr;
@@ -223,11 +329,11 @@
     }
 
     function spawnParticles(c, r, color) {
-      const cx = PAD + c * STEP + CELL / 2;
-      const cy = PAD + r * STEP + CELL / 2;
-      for (let i = 0; i < 14; i++) {
-        const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
-        const speed = 1.2 + Math.random() * 2.6;
+      const cx = PAD_LEFT + c * STEP + CELL / 2;
+      const cy = PAD_TOP + r * STEP + CELL / 2;
+      for (let i = 0; i < 16; i++) {
+        const angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+        const speed = 1.1 + Math.random() * 2.4;
         particles.push({
           x: cx,
           y: cy,
@@ -252,37 +358,32 @@
       );
       originalLevels = grid.map((col) => col.map((cell) => cell.level));
 
-      const w = PAD * 2 + cols * STEP - GAP;
-      const h = PAD * 2 + ROWS * STEP - GAP;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      patrolPath = buildPatrolPath(cols);
-      patrolIdx = 0;
-      snake = [];
-      for (let i = 0; i < 6; i++) {
-        snake.push({ ...patrolPath[Math.max(0, 5 - i)] });
-      }
-      patrolIdx = 6;
-      totalEl.textContent = `${(data.totalContributions || 0).toLocaleString()} total contributions`;
-    }
-
-    function nearestPatrolIndex(pos) {
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      for (let i = 0; i < patrolPath.length; i++) {
-        const p = patrolPath[i];
-        const d = Math.abs(p.c - pos.c) + Math.abs(p.r - pos.r);
-        if (d < bestDist) {
-          bestDist = d;
-          bestIdx = i;
+      monthHeaders = [];
+      let lastMonth = -1;
+      for (let c = 0; c < cols; c++) {
+        const ds = grid[c][0]?.date;
+        if (ds && ds.includes("-")) {
+          const m = parseInt(ds.split("-")[1], 10) - 1;
+          if (m !== lastMonth) {
+            monthHeaders.push({ c, label: MONTHS[m] });
+            lastMonth = m;
+          }
         }
       }
-      return bestIdx;
+
+      logicalW = PAD_LEFT + cols * STEP - GAP + PAD_RIGHT;
+      logicalH = PAD_TOP + ROWS * STEP - GAP + PAD_BOTTOM;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = logicalW * dpr;
+      canvas.height = logicalH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const startCol = Math.floor(cols / 3);
+      snake = [];
+      for (let i = 0; i < 7; i++) {
+        snake.push({ c: startCol - i, r: 3 });
+      }
+      totalEl.textContent = `${(data.totalContributions || 0).toLocaleString()} total`;
     }
 
     function randomNextMove() {
@@ -308,14 +409,12 @@
         );
 
       if (valid.length === 0) {
-        // Fallback if trapped: allow any in-bounds neighbor except neck
         const fallback = dirs
           .map(({ dc, dr }) => ({ c: head.c + dc, r: head.r + dr }))
           .filter((p) => p.c >= 0 && p.c < cols && p.r >= 0 && p.r < ROWS && !(neck && p.c === neck.c && p.r === neck.r));
         return fallback[Math.floor(Math.random() * fallback.length)] || head;
       }
 
-      // Slight momentum so movement looks smooth & organic rather than jittery
       if (neck) {
         const curDc = head.c - neck.c;
         const curDr = head.r - neck.r;
@@ -329,14 +428,14 @@
     }
 
     function stepSnake() {
-      if (grid.length === 0 || snake.length === 0) return;
+      if (paused || grid.length === 0 || snake.length === 0) return;
       let nextPos;
       if (mode === "hunt" && targetPath.length > 0) {
         nextPos = targetPath.shift();
         if (targetPath.length === 0 && targetCell) {
           const cell = grid[targetCell.c][targetCell.r];
           eatenTotal += Math.max(1, cell.count || 1);
-          eatenEl.textContent = eatenTotal;
+          eatenEl.textContent = eatenTotal.toLocaleString();
           spawnParticles(targetCell.c, targetCell.r, "#a78bfa");
           toastEl.textContent = `Ate ${cell.date} (${cell.count} contribution${cell.count === 1 ? "" : "s"}) — roaming randomly!`;
           cell.level = 0;
@@ -349,7 +448,7 @@
         const cell = grid[nextPos.c][nextPos.r];
         if (cell.level > 0) {
           eatenTotal += cell.count || 1;
-          eatenEl.textContent = eatenTotal;
+          eatenEl.textContent = eatenTotal.toLocaleString();
           spawnParticles(nextPos.c, nextPos.r, LEVEL_COLORS[cell.level]);
           cell.level = 0;
         }
@@ -364,45 +463,54 @@
         requestAnimationFrame(draw);
         return;
       }
-      const w = canvas.width / (window.devicePixelRatio || 1);
-      const h = canvas.height / (window.devicePixelRatio || 1);
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, logicalW, logicalH);
 
-      // Draw contribution grid
+      // Month & weekday labels
+      ctx.fillStyle = "#8b949e";
+      ctx.font = "500 10.5px Inter, sans-serif";
+      for (const mh of monthHeaders) {
+        ctx.fillText(mh.label, PAD_LEFT + mh.c * STEP, 14);
+      }
+      for (const [rStr, lbl] of Object.entries(DAY_LABELS)) {
+        const r = Number(rStr);
+        ctx.fillText(lbl, 0, PAD_TOP + r * STEP + 11);
+      }
+
+      // Contribution grid
       for (let c = 0; c < cols; c++) {
         for (let r = 0; r < ROWS; r++) {
           const cell = grid[c][r];
-          const x = PAD + c * STEP;
-          const y = PAD + r * STEP;
+          const x = PAD_LEFT + c * STEP;
+          const y = PAD_TOP + r * STEP;
           ctx.fillStyle = LEVEL_COLORS[cell.level] || LEVEL_COLORS[0];
           ctx.beginPath();
-          ctx.roundRect(x, y, CELL, CELL, 3);
+          ctx.roundRect(x, y, CELL, CELL, 3.2);
           ctx.fill();
 
           if (targetCell && targetCell.c === c && targetCell.r === r) {
             ctx.strokeStyle = "#f78166";
             ctx.lineWidth = 2;
             ctx.stroke();
-          } else if (hoveredCell && hoveredCell.c === c && hoveredCell.r === r && cell.level > 0) {
-            ctx.strokeStyle = "#7ee787";
+          } else if (hoveredCell && hoveredCell.c === c && hoveredCell.r === r) {
+            ctx.strokeStyle = cell.level > 0 ? "#a78bfa" : "#30363d";
             ctx.lineWidth = 1.5;
             ctx.stroke();
           }
         }
       }
 
-      // Draw snake (faded purple)
+      // Faded purple snake
       for (let i = snake.length - 1; i >= 0; i--) {
         const seg = snake[i];
-        const x = PAD + seg.c * STEP;
-        const y = PAD + seg.r * STEP;
+        const x = PAD_LEFT + seg.c * STEP;
+        const y = PAD_TOP + seg.r * STEP;
         const t = 1 - i / snake.length;
         const inset = (1 - t) * 2.2;
         ctx.globalAlpha = 0.35 + 0.65 * t;
         ctx.fillStyle = i === 0 ? "#c4b5fd" : i < 3 ? "#a78bfa" : "#8b5cf6";
         if (i === 0) {
           ctx.shadowColor = "#a78bfa";
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = 12;
         } else {
           ctx.shadowBlur = 0;
         }
@@ -413,7 +521,7 @@
       ctx.globalAlpha = 1;
       ctx.shadowBlur = 0;
 
-      // Draw particles
+      // Particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -436,8 +544,10 @@
 
     function cellFromMouse(evt) {
       const rect = canvas.getBoundingClientRect();
-      const mx = evt.clientX - rect.left - PAD;
-      const my = evt.clientY - rect.top - PAD;
+      const scaleX = logicalW / rect.width;
+      const scaleY = logicalH / rect.height;
+      const mx = (evt.clientX - rect.left) * scaleX - PAD_LEFT;
+      const my = (evt.clientY - rect.top) * scaleY - PAD_TOP;
       const c = Math.floor(mx / STEP);
       const r = Math.floor(my / STEP);
       if (c >= 0 && c < cols && r >= 0 && r < ROWS) {
@@ -451,22 +561,24 @@
       hoveredCell = pos;
       if (pos) {
         const cell = grid[pos.c][pos.r];
-        hoverEl.textContent = `${cell.date}: ${cell.count} contribution${cell.count === 1 ? "" : "s"}`;
+        tooltipEl.textContent = `${cell.date} • ${cell.count} contribution${cell.count === 1 ? "" : "s"}`;
+        tooltipEl.style.left = `${e.clientX}px`;
+        tooltipEl.style.top = `${e.clientY}px`;
+        tooltipEl.style.opacity = "1";
       } else {
-        hoverEl.textContent = "Hover a cell to inspect date & commits";
+        tooltipEl.style.opacity = "0";
       }
     });
 
     canvas.addEventListener("mouseleave", () => {
       hoveredCell = null;
-      hoverEl.textContent = "Hover a cell to inspect date & commits";
+      tooltipEl.style.opacity = "0";
     });
 
     canvas.addEventListener("click", (e) => {
       const pos = cellFromMouse(e);
       if (!pos) return;
       const cell = grid[pos.c][pos.r];
-      // Allow eating any green contribution box (or restore briefly if clicked again)
       if (originalLevels[pos.c][pos.r] === 0 && cell.level === 0) {
         toastEl.textContent = `${cell.date} has 0 contributions — click any green box!`;
         return;
@@ -474,6 +586,8 @@
       if (cell.level === 0 && originalLevels[pos.c][pos.r] > 0) {
         cell.level = originalLevels[pos.c][pos.r];
       }
+      paused = false;
+      pauseBtn.textContent = "Pause";
       targetCell = pos;
       targetPath = bfsPath(snake[0], pos);
       mode = "hunt";
@@ -491,12 +605,32 @@
       toastEl.textContent = "Grid restored! Click any green box to feed the snake.";
     });
 
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Resume" : "Pause";
+      toastEl.textContent = paused ? "Paused — click Resume or any green box." : "Roaming contribution grid randomly...";
+    });
+
+    function restartTimer(ms) {
+      stepMs = ms;
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(stepSnake, stepMs);
+    }
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        restartTimer(Number(btn.dataset.ms));
+      });
+    });
+
     fetch("contributions.json")
       .then((res) => res.json())
       .then((data) => initGrid(data))
-      .catch(() => initGrid({ totalContributions: 1243, weeks: [] }));
+      .catch(() => initGrid({ totalContributions: 1266, weeks: [] }));
 
-    setInterval(stepSnake, 85);
+    restartTimer(stepMs);
     requestAnimationFrame(draw);
   </script>
 </body>
