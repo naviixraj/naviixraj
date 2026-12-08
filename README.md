@@ -22,10 +22,7 @@
 </div>
 
 <p align="right">
-  <kbd>
-    <img src="https://api.iconify.design/lucide/eye.svg?color=%2339d353" width="15" height="15" align="absmiddle" alt="Views" />
-    <img src="https://komarev.com/ghpvc/?username=naviixraj&label=%20&color=0d1117&style=flat" align="absmiddle" alt="Profile Views" />
-  </kbd>
+  <img src="https://komarev.com/ghpvc/?username=naviixraj&label=Views&color=2ea043&style=flat" alt="Profile Views" />
 </p>
 
 ---
