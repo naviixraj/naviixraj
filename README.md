@@ -1,26 +1,31 @@
 <table>
   <tr>
-    <td width="370" valign="middle" align="center">
-      <img src="profile/hero.gif" width="350" alt="Naveen Raj" />
+    <td width="350" valign="middle" align="center">
+      <img src="profile/hero.gif" width="330" alt="Naveen Raj" />
     </td>
     <td valign="middle">
 
-### 🚀 About Me
+<h2>Naveen Raj <sub>(Navii)</sub></h2>
 
-I'm a 2nd-year **AI & Data Science** undergraduate building full-stack web apps, Progressive Web Apps (PWAs), and applied AI/RAG workflows.
+<a href="https://github.com/naviixraj">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=3200&pause=1000&color=39D353&vCenter=true&width=440&height=26&lines=AI+%26+Data+Science+Undergraduate;Full-Stack+Web+%26+PWA+Engineer;Building+Applied+AI+%26+RAG+Workflows" alt="Typing SVG" />
+</a>
+
+<sub>2nd-Year B.Tech / B.E. in AI &amp; DS &nbsp;•&nbsp; Scaling <b>Slogon Academy</b>, <b>NexTrack</b> &amp; 3D web experiences.</sub>
 
 ```js
 const navii = {
-  name: "Naveen Raj (Navii)",
-  education: "B.Tech / B.E. in AI & Data Science (2nd Year)",
+  role: "AI & Data Science Undergrad • Full-Stack Developer",
   building: ["Slogon Academy", "NexTrack", "Apex Motors"],
   focus: ["Full-Stack Web", "PWAs", "Applied AI & RAG"],
-  stack: ["React", "Three.js", "Python", "LangChain", "Firebase"],
   location: "India 🇮🇳",
 };
 ```
 
-Currently scaling **Slogon Academy** (`sloganacademy.in`), engineering **NexTrack** (geofenced student tracking PWA), and crafting 3D interactive experiences with **Three.js & GSAP**.
+[![GitHub](https://img.shields.io/badge/GitHub-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/naviixraj)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge&logo=linkedin&logoColor=0A66C2)](https://linkedin.com/in/naviixraj)
+[![Pinterest](https://img.shields.io/badge/Pinterest-161b22?style=for-the-badge&logo=pinterest&logoColor=E60023)](https://in.pinterest.com/naveenraj7756/)
+[![Email](https://img.shields.io/badge/Email-161b22?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:naveenraj@example.com)
 
     </td>
   </tr>
