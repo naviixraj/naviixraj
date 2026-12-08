@@ -160,12 +160,50 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 18px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(167, 139, 250, 0.35) transparent;
     }
     canvas {
       display: block;
       width: 100%;
       height: auto;
       cursor: pointer;
+      touch-action: pan-x pan-y;
+    }
+    .mobile-hint {
+      display: none;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 14px 10px;
+      }
+      .shell {
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+      .brand h1 {
+        font-size: 18px;
+      }
+      .brand p {
+        font-size: 12.5px;
+      }
+      .board {
+        padding: 12px 10px 10px;
+      }
+      canvas {
+        width: 820px;
+        max-width: none;
+        height: auto;
+      }
+      .mobile-hint {
+        display: block;
+      }
     }
     .tooltip {
       position: fixed;
@@ -239,9 +277,10 @@
       </div>
     </div>
 
-    <div class="board">
+    <div class="board" id="board">
       <canvas id="grid"></canvas>
     </div>
+    <div class="mobile-hint">Swipe horizontally to explore all months &nbsp;•&nbsp; Tap any green box</div>
 
     <div class="bottom-bar">
       <div class="status" id="toast">Roaming contribution grid randomly...</div>
@@ -382,6 +421,11 @@
         snake.push({ c: startCol - i, r: 3 });
       }
       totalEl.textContent = `${(data.totalContributions || 0).toLocaleString()} total`;
+
+      const boardEl = document.getElementById("board");
+      if (boardEl && window.innerWidth <= 768) {
+        boardEl.scrollLeft = boardEl.scrollWidth;
+      }
     }
 
     function randomNextMove() {
