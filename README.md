@@ -17,10 +17,13 @@
     <a href="https://linkedin.com/in/naviixraj"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
     <a href="https://in.pinterest.com/naveenraj7756/"><img src="https://img.shields.io/badge/Pinterest-Follow-BD081C?style=for-the-badge&logo=pinterest&logoColor=white" alt="Pinterest" /></a>
     <a href="mailto:naveenraj@example.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-    <img src="https://komarev.com/ghpvc/?username=naviixraj&label=VIEWS&color=2ea043&style=for-the-badge" alt="Profile Views" />
   </p>
 
 </div>
+
+<p align="right">
+  <img src="https://komarev.com/ghpvc/?username=naviixraj&label=%F0%9F%91%81%EF%B8%8F&color=2ea043&style=flat" alt="Profile Views" />
+</p>
 
 ---
 
