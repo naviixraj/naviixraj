@@ -7,5 +7,5 @@
 
   <br /><br />
 
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=naviixraj&bg_color=000000&color=ffffff&line=39d353&point=ffffff&area=true&hide_border=false" alt="naviixraj's Contribution Graph" />
+  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=naviixraj&bg_color=000000&color=ffffff&line=39d353&point=ffffff&area=true&hide_border=false" alt="naviixraj's Contribution Graph" />
 </div>
