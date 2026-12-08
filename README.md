@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="profile/hero.webp" width="460" alt="Naveen Raj" />
+  <img src="profile/hero.gif" width="460" alt="Naveen Raj" />
 </p>
 
 ---
