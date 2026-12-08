@@ -1,8 +1,13 @@
 name: Update Stats
 
 on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "profile/**"
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
