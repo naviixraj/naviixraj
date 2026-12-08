@@ -23,25 +23,18 @@
 
 <table>
   <tr>
-    <td width="340" valign="middle" align="center">
-      <img src="profile/hero.gif" width="320" alt="Naveen Raj" />
+    <td width="320" valign="middle" align="center">
+      <img src="profile/hero.gif" width="300" alt="Naveen Raj" />
     </td>
     <td valign="middle">
 
 ### 🚀 About Me
 
-I'm a 2nd-year **AI & Data Science** undergraduate focused on engineering production-ready full-stack web apps, Progressive Web Apps (PWAs), and applied AI/RAG workflows.
-
-```js
-const navii = {
-  role: "AI & Data Science Undergrad • Full-Stack Engineer",
-  building: ["Slogon Academy", "NexTrack", "Apex Motors"],
-  focus: ["Full-Stack Web", "PWAs", "Applied AI & RAG"],
-  location: "India 🇮🇳",
-};
-```
-
-<sub>Scaling <b>Slogon Academy</b> (<code>sloganacademy.in</code>), engineering <b>NexTrack</b> (geofenced PWA), and crafting 3D experiences with <b>Three.js &amp; GSAP</b>.</sub>
+- 🎓 **2nd-Year B.Tech / B.E.** in Artificial Intelligence &amp; Data Science
+- 🔭 Currently scaling **Slogon Academy** (`sloganacademy.in`)
+- 📱 Engineering **NexTrack** — geofenced student tracking PWA
+- 🏎️ Crafting interactive 3D web experiences with **Three.js &amp; GSAP**
+- 🧠 Exploring **LLMs, RAG pipelines &amp; Applied AI workflows**
 
 </td>
 </tr>
