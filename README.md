@@ -41,7 +41,7 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 
 ---
 
-<h2 align="center">Tech Stack</h2>
+<h2 align="center">💻 Tech Stack</h2>
 
 <div align="center">
 
@@ -116,7 +116,7 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 
 ---
 
-<h2 align="center">GitHub Analytics</h2>
+<h2 align="center">📊 GitHub Analytics</h2>
 
 <div align="center">
 
@@ -131,7 +131,7 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 
 ---
 
-<h2 align="center">Contribution Graph</h2>
+<h2 align="center">📈 Contribution Graph</h2>
 
 <div align="center">
 
@@ -141,7 +141,7 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 
 ---
 
-<h2 align="center">Contribution Activity</h2>
+<h2 align="center">🐍 Contribution Activity</h2>
 
 <div align="center">
   <picture>
@@ -154,5 +154,5 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 ---
 
 <p align="center">
-  <sub>Created by <b>Naveen Raj</b></sub>
+  <sub>✨ Created by <b>Naveen Raj</b> 🚀</sub>
 </p>
