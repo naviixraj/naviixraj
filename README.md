@@ -1,22 +1,6 @@
-<div align="center">
-
-  <img src="profile/avatar.svg" width="180" height="180" alt="Naveen Raj (Navii)" />
-
-  <h1>Naveen Raj (Navii)</h1>
-
-  <a href="https://github.com/naviixraj">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&duration=3200&pause=1000&color=39D353&center=true&vCenter=true&width=580&lines=AI+%26+Data+Science+Undergraduate;Full-Stack+Web+%26+PWA+Engineer;Building+Applied+AI+%26+RAG+Workflows" alt="Typing SVG" />
-  </a>
-
-  <p>
-    <sub>2nd-Year B.Tech / B.E. in Artificial Intelligence &amp; Data Science &nbsp;•&nbsp; Building scalable web apps, PWAs &amp; 3D experiences</sub>
-  </p>
-
-  <br />
-
-  <img src="profile/hero.webp" width="400" alt="Naveen Raj Showcase" />
-
-</div>
+<p align="left">
+  <img src="profile/hero.webp" width="460" alt="Naveen Raj" />
+</p>
 
 ---
 
