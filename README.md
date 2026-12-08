@@ -1,5 +1,7 @@
 <div align="center">
 
+  <img src="profile/avatar.svg" width="180" height="180" alt="Naveen Raj (Navii)" />
+
   <h1>Naveen Raj (Navii)</h1>
 
   <a href="https://github.com/naviixraj">
