@@ -1,31 +1,47 @@
+<div align="center">
+
+  <h1>Hey, I'm Naveen Raj (Navii) 👋</h1>
+
+  <a href="https://github.com/naviixraj">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=39D353&center=true&vCenter=true&width=520&height=28&lines=AI+%26+Data+Science+Undergraduate;Full-Stack+Web+%26+PWA+Engineer;Building+Applied+AI+%26+RAG+Workflows" alt="Typing SVG" />
+  </a>
+
+  <p>
+    <b>2nd-Year AI &amp; Data Science Undergrad &nbsp;•&nbsp; Full-Stack &amp; PWA Developer &nbsp;•&nbsp; 3D &amp; Applied AI</b>
+  </p>
+
+  <p>
+    <a href="https://github.com/naviixraj"><img src="https://img.shields.io/badge/GitHub-naviixraj-161b22?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+    <a href="https://linkedin.com/in/naviixraj"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+    <a href="https://in.pinterest.com/naveenraj7756/"><img src="https://img.shields.io/badge/Pinterest-Follow-BD081C?style=for-the-badge&logo=pinterest&logoColor=white" alt="Pinterest" /></a>
+    <a href="mailto:naveenraj@example.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  </p>
+
+</div>
+
+---
+
 <table>
   <tr>
-    <td width="350" valign="middle" align="center">
-      <img src="profile/hero.gif" width="330" alt="Naveen Raj" />
+    <td width="340" valign="middle" align="center">
+      <img src="profile/hero.gif" width="320" alt="Naveen Raj" />
     </td>
     <td valign="middle">
 
-<h2>Naveen Raj <sub>(Navii)</sub></h2>
+### 🚀 About Me
 
-<a href="https://github.com/naviixraj">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=3200&pause=1000&color=39D353&vCenter=true&width=440&height=26&lines=AI+%26+Data+Science+Undergraduate;Full-Stack+Web+%26+PWA+Engineer;Building+Applied+AI+%26+RAG+Workflows" alt="Typing SVG" />
-</a>
-
-<sub>2nd-Year B.Tech / B.E. in AI &amp; DS &nbsp;•&nbsp; Scaling <b>Slogon Academy</b>, <b>NexTrack</b> &amp; 3D web experiences.</sub>
+I'm a 2nd-year **AI & Data Science** undergraduate building full-stack web apps, Progressive Web Apps (PWAs), and applied AI/RAG workflows.
 
 ```js
 const navii = {
-  role: "AI & Data Science Undergrad • Full-Stack Developer",
+  role: "AI & Data Science Undergrad",
   building: ["Slogon Academy", "NexTrack", "Apex Motors"],
   focus: ["Full-Stack Web", "PWAs", "Applied AI & RAG"],
   location: "India 🇮🇳",
 };
 ```
 
-[![GitHub](https://img.shields.io/badge/GitHub-161b22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/naviixraj)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge&logo=linkedin&logoColor=0A66C2)](https://linkedin.com/in/naviixraj)
-[![Pinterest](https://img.shields.io/badge/Pinterest-161b22?style=for-the-badge&logo=pinterest&logoColor=E60023)](https://in.pinterest.com/naveenraj7756/)
-[![Email](https://img.shields.io/badge/Email-161b22?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:naveenraj@example.com)
+<sub>Scaling <b>Slogon Academy</b> (<code>sloganacademy.in</code>), engineering <b>NexTrack</b> (geofenced PWA), and crafting 3D experiences with <b>Three.js &amp; GSAP</b>.</sub>
 
 </td>
 </tr>
