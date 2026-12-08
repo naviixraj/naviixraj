@@ -28,13 +28,13 @@
     </td>
     <td valign="middle">
 
-### 🚀 About Me
+### About Me
 
-- 🎓 **2nd-Year B.Tech / B.E.** in Artificial Intelligence &amp; Data Science
-- 🔭 Currently scaling **Slogon Academy** (`sloganacademy.in`)
-- 📱 Engineering **NexTrack** — geofenced student tracking PWA
-- 🏎️ Crafting interactive 3D web experiences with **Three.js &amp; GSAP**
-- 🧠 Exploring **LLMs, RAG pipelines &amp; Applied AI workflows**
+I'm a 2nd-year **Artificial Intelligence & Data Science** undergraduate focused on engineering scalable full-stack web applications, Progressive Web Apps, and applied AI systems.
+
+Currently building **[Slogon Academy](https://sloganacademy.in)**, an online CBT assessment and analytics platform, alongside **NexTrack** (a geofenced student movement PWA) and **Apex Motors** (an interactive 3D web showroom powered by Three.js and GSAP).
+
+**Focus:** `Full-Stack Engineering` · `Applied AI & RAG` · `3D Web Experiences`
 
 </td>
 </tr>
