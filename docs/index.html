@@ -86,6 +86,25 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.85); }
     }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 20px;
+      line-height: 1;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .back-arrow:hover {
+      color: var(--purple);
+      transform: translateX(-2px);
+    }
     .brand h1 {
       font-size: 22px;
       font-weight: 700;
@@ -114,29 +133,6 @@
       gap: 7px;
     }
     .stat-pill span.val {
-      color: var(--purple);
-    }
-    .segmented {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
-    }
-    .seg-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-family: "Inter", sans-serif;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .seg-btn.active {
-      background: var(--purple-soft);
       color: var(--purple);
     }
     .btn {
@@ -224,20 +220,16 @@
     <div class="topbar">
       <div class="brand">
         <div class="badge-row"><span class="live-dot"></span><span>naviixraj • live calendar</span></div>
-        <h1>Interactive Contribution Snake</h1>
+        <div class="title-row">
+          <a class="back-arrow" href="https://github.com/naviixraj" title="Back to GitHub Profile" aria-label="Back to GitHub Profile">←</a>
+          <h1>Interactive Contribution Snake</h1>
+        </div>
         <p>Click any green commit box—the snake intercepts it, eats the commit, and returns to random roaming.</p>
       </div>
       <div class="controls">
         <div class="stat-pill"><span id="total-label">Loading...</span></div>
         <div class="stat-pill">Eaten: <span class="val" id="eaten-count">0</span></div>
-        <div class="segmented" aria-label="Speed">
-          <button class="seg-btn" data-ms="130">Slow</button>
-          <button class="seg-btn active" data-ms="85">Normal</button>
-          <button class="seg-btn" data-ms="48">Fast</button>
-        </div>
-        <button class="btn" id="pause-btn">Pause</button>
         <button class="btn" id="reset-btn">Reset</button>
-        <a class="btn" href="https://github.com/naviixraj">← Profile</a>
       </div>
     </div>
 
@@ -586,8 +578,6 @@
       if (cell.level === 0 && originalLevels[pos.c][pos.r] > 0) {
         cell.level = originalLevels[pos.c][pos.r];
       }
-      paused = false;
-      pauseBtn.textContent = "Pause";
       targetCell = pos;
       targetPath = bfsPath(snake[0], pos);
       mode = "hunt";
@@ -605,32 +595,12 @@
       toastEl.textContent = "Grid restored! Click any green box to feed the snake.";
     });
 
-    pauseBtn.addEventListener("click", () => {
-      paused = !paused;
-      pauseBtn.textContent = paused ? "Resume" : "Pause";
-      toastEl.textContent = paused ? "Paused — click Resume or any green box." : "Roaming contribution grid randomly...";
-    });
-
-    function restartTimer(ms) {
-      stepMs = ms;
-      if (timerId) clearInterval(timerId);
-      timerId = setInterval(stepSnake, stepMs);
-    }
-
-    document.querySelectorAll(".seg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        restartTimer(Number(btn.dataset.ms));
-      });
-    });
-
     fetch("contributions.json")
       .then((res) => res.json())
       .then((data) => initGrid(data))
       .catch(() => initGrid({ totalContributions: 1266, weeks: [] }));
 
-    restartTimer(stepMs);
+    setInterval(stepSnake, 85);
     requestAnimationFrame(draw);
   </script>
 </body>
