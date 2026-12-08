@@ -157,7 +157,7 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
     </picture>
   </a>
   <br />
-  <sub>Click the contribution grid to play the interactive snake ↗</sub>
+  <sub><a href="https://naviixraj.github.io/naviixraj/" target="_blank" rel="noopener noreferrer">Click the contribution grid to play the interactive snake ↗</a></sub>
 </div>
 
 ---
