@@ -350,13 +350,14 @@
         }
       }
 
-      // Draw snake
+      // Draw snake (faded purple)
       for (let i = snake.length - 1; i >= 0; i--) {
         const seg = snake[i];
         const x = PAD + seg.c * STEP;
         const y = PAD + seg.r * STEP;
         const t = 1 - i / snake.length;
         const inset = (1 - t) * 2.2;
+        ctx.globalAlpha = 0.35 + 0.65 * t;
         ctx.fillStyle = i === 0 ? "#c4b5fd" : i < 3 ? "#a78bfa" : "#8b5cf6";
         if (i === 0) {
           ctx.shadowColor = "#a78bfa";
@@ -368,6 +369,7 @@
         ctx.roundRect(x + inset, y + inset, CELL - inset * 2, CELL - inset * 2, 4);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
       ctx.shadowBlur = 0;
 
       // Draw particles
