@@ -30,11 +30,11 @@
 
 ### 🚀 About Me
 
-I'm a 2nd-year **AI & Data Science** undergraduate building full-stack web apps, Progressive Web Apps (PWAs), and applied AI/RAG workflows.
+I'm a 2nd-year **AI & Data Science** undergraduate focused on engineering production-ready full-stack web apps, Progressive Web Apps (PWAs), and applied AI/RAG workflows.
 
 ```js
 const navii = {
-  role: "AI & Data Science Undergrad",
+  role: "AI & Data Science Undergrad • Full-Stack Engineer",
   building: ["Slogon Academy", "NexTrack", "Apex Motors"],
   focus: ["Full-Stack Web", "PWAs", "Applied AI & RAG"],
   location: "India 🇮🇳",
@@ -46,6 +46,16 @@ const navii = {
 </td>
 </tr>
 </table>
+
+---
+
+<h2 align="center">Featured Projects</h2>
+
+| Project | Overview | Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **Slogon Academy** | Online UGC NET/JRF Dec 2026 CBT mock test &amp; study portal with dual Admin/Student dashboards and time-weighted ranking. | `React` `Vite` `Tailwind CSS` `Firebase` | [Live](https://sloganacademy.in) · [GitHub](https://github.com/naviixraj) |
+| **NexTrack** | Multi-tenant student movement tracking and hostel management PWA with geofenced GPS check-in/out and real-time sync. | `React` `PWA` `Firebase Realtime DB` `Tailwind` | [GitHub](https://github.com/naviixraj) |
+| **Apex Motors** | Interactive 3D automotive showroom featuring real-time WebGL rendering and scroll-driven camera choreography. | `React` `Three.js` `R3F` `GSAP` | [GitHub](https://github.com/naviixraj) |
 
 ---
 
@@ -158,3 +168,9 @@ const navii = {
     <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/naviixraj/naveen-r/output/github-contribution-grid-snake-dark.svg" />
   </picture>
 </div>
+
+---
+
+<p align="center">
+  <sub>Always shipping clean, scalable, user-first software &nbsp;•&nbsp; Open to collaborations in AI &amp; Full-Stack Engineering</sub>
+</p>
