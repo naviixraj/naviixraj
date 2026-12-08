@@ -2,8 +2,8 @@
 
 <div align="center">
 
-  <img height="165" src="https://github-stats-extended.vercel.app/api?username=naviixraj&show_icons=true&theme=transparent&hide_border=true&include_all_commits=true&count_private=true&title_color=f0f6fc&icon_color=f78166&text_color=c9d1d9&ring_color=f78166" alt="naviixraj's GitHub Stats" />
-  <img height="165" src="https://github-stats-extended.vercel.app/api/top-langs/?username=naviixraj&layout=compact&theme=transparent&hide_border=true&title_color=f0f6fc&text_color=c9d1d9" alt="Most Used Languages" />
+  <img height="165" src="profile/stats.svg" alt="naviixraj's GitHub Stats" />
+  <img height="165" src="profile/top-langs.svg" alt="Most Used Languages" />
 
   <br /><br />
 
