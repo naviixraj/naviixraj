@@ -148,7 +148,7 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 <h2 align="center">🐍 Contribution Activity</h2>
 
 <div align="center">
-  <a href="https://naviixraj.github.io/naviixraj/" title="Click to play Interactive Contribution Snake">
+  <a href="https://naviixraj.github.io/naviixraj/" target="_blank" rel="noopener noreferrer" title="Click to play Interactive Contribution Snake">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake.svg" />
