@@ -16,7 +16,7 @@
     <a href="https://github.com/naviixraj"><img src="https://img.shields.io/badge/GitHub-naviixraj-161b22?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
     <a href="https://linkedin.com/in/naviixraj"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
     <a href="https://in.pinterest.com/naveenraj7756/"><img src="https://img.shields.io/badge/Pinterest-Follow-BD081C?style=for-the-badge&logo=pinterest&logoColor=white" alt="Pinterest" /></a>
-    <a href="mailto:naveenraj@example.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+    <a href="mailto:naveenraj7756@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   </p>
 
 </div>
