@@ -1,5 +1,7 @@
 <div align="center">
 
+  <img src="profile/hero.gif" width="380" alt="Naveen Raj" />
+
   <h1>Hey, I'm Naveen Raj (Navii) 👋</h1>
 
   <a href="https://github.com/naviixraj">
@@ -21,24 +23,21 @@
 
 ---
 
-<table>
-  <tr>
-    <td width="320" valign="middle" align="center">
-      <img src="profile/hero.gif" width="300" alt="Naveen Raj" />
-    </td>
-    <td valign="middle">
+### 🚀 About Me
 
-### About Me
+I'm a 2nd-year **AI & Data Science** undergraduate focused on shipping full-stack web applications, Progressive Web Apps, and applied AI systems end to end.
 
-I'm a 2nd-year **Artificial Intelligence & Data Science** undergraduate focused on engineering scalable full-stack web applications, Progressive Web Apps, and applied AI systems.
+```js
+const navii = {
+  location: "India 🇮🇳",
+  education: "B.Tech / B.E. in Artificial Intelligence & Data Science (2nd Year)",
+  currentProjects: ["Slogon Academy (sloganacademy.in)", "NexTrack PWA", "Apex Motors 3D"],
+  focus: ["Full-Stack Engineering", "Progressive Web Apps", "Applied AI & RAG"],
+  coreStack: ["React", "Three.js", "Python", "LangChain", "Firebase"],
+};
+```
 
-Currently building **[Slogon Academy](https://sloganacademy.in)**, an online CBT assessment and analytics platform, alongside **NexTrack** (a geofenced student movement PWA) and **Apex Motors** (an interactive 3D web showroom powered by Three.js and GSAP).
-
-**Focus:** `Full-Stack Engineering` · `Applied AI & RAG` · `3D Web Experiences`
-
-</td>
-</tr>
-</table>
+Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment portal, engineering **NexTrack** for geofenced hostel movement tracking, and building interactive 3D web experiences with **Three.js & GSAP**.
 
 ---
 
