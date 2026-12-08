@@ -1,3 +1,5 @@
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:2ea043&height=120&section=header&animation=fadeIn" alt="Header Wave" />
+
 <div align="center">
 
   <img src="profile/hero.gif" width="380" alt="Naveen Raj" />
@@ -150,7 +152,13 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake.svg" />
     <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake-dark.svg" />
   </picture>
-</div>
+
+  <br /><br />
+
+  <a href="https://naviixraj.github.io/naviixraj/">
+    <img src="https://img.shields.io/badge/Play_Interactive_Snake-Click_Any_Commit-39d353?style=for-the-badge&logo=github&logoColor=white" alt="Play Interactive Snake" />
+  </a>
+</div>  
 
 ---
 

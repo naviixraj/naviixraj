@@ -18,6 +18,7 @@ query($login: String!) {
           contributionDays {
             date
             contributionCount
+            contributionLevel
           }
         }
       }
@@ -27,8 +28,8 @@ query($login: String!) {
 """
 
 
-def fetch_contributions(username: str, token: str) -> tuple[str, int, list[tuple[str, int]]]:
-    """Fetch total contributions and the last 30 days of counts for a GitHub user."""
+def fetch_contributions(username: str, token: str) -> tuple[str, int, list[tuple[str, int]], list[list[dict]]]:
+    """Fetch total contributions, last 30 days, and full 53-week calendar for a GitHub user."""
     payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": username}}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
@@ -51,12 +52,29 @@ def fetch_contributions(username: str, token: str) -> tuple[str, int, list[tuple
     calendar = user["contributionsCollection"]["contributionCalendar"]
     total_contributions = int(calendar["totalContributions"])
 
-    days: list[tuple[str, int]] = []
-    for week in calendar["weeks"]:
-        for day in week["contributionDays"]:
-            days.append((day["date"], int(day["contributionCount"])))
+    level_map = {
+        "NONE": 0,
+        "FIRST_QUARTILE": 1,
+        "SECOND_QUARTILE": 2,
+        "THIRD_QUARTILE": 3,
+        "FOURTH_QUARTILE": 4,
+    }
 
-    return display_name, total_contributions, days[-30:]
+    days: list[tuple[str, int]] = []
+    weeks_out: list[list[dict]] = []
+    for week in calendar["weeks"]:
+        w_days = []
+        for day in week["contributionDays"]:
+            cnt = int(day["contributionCount"])
+            days.append((day["date"], cnt))
+            w_days.append({
+                "date": day["date"],
+                "count": cnt,
+                "level": level_map.get(day.get("contributionLevel", "NONE"), 0),
+            })
+        weeks_out.append(w_days)
+
+    return display_name, total_contributions, days[-30:], weeks_out
 
 
 def clamp(val: float, low: float, high: float) -> float:
@@ -235,19 +253,33 @@ def main() -> int:
     username = os.environ.get("GITHUB_USERNAME", "naviixraj")
     token = os.environ.get("GITHUB_TOKEN", "")
     out_path = os.environ.get("OUTPUT_PATH", "profile/activity-graph.svg")
+    json_path = os.environ.get("JSON_OUTPUT_PATH", "docs/contributions.json")
 
     if not token:
         print("GITHUB_TOKEN is required", file=sys.stderr)
         return 1
 
-    display_name, total_contributions, days = fetch_contributions(username, token)
+    display_name, total_contributions, days, weeks = fetch_contributions(username, token)
     svg = build_svg(display_name, total_contributions, days)
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(svg)
 
-    print(f"Generated {out_path} ({total_contributions} total, {len(days)} days)")
+    os.makedirs(os.path.dirname(json_path), exist_ok=True)
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "username": username,
+                "name": display_name,
+                "totalContributions": total_contributions,
+                "weeks": weeks,
+            },
+            f,
+            separators=(",", ":"),
+        )
+
+    print(f"Generated {out_path} & {json_path} ({total_contributions} total, {len(days)} days)")
     return 0
 
 
