@@ -13,6 +13,16 @@
 
 ---
 
+## 📈 Contribution Graph
+
+<div align="center">
+
+  <img src="profile/activity-graph.svg" alt="naviixraj's Animated Contribution Graph" />
+
+</div>
+
+---
+
 ## 🐍 Contribution Activity
 
 <div align="center">
@@ -21,8 +31,4 @@
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/naviixraj/naveen-r/output/github-contribution-grid-snake.svg" />
     <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/naviixraj/naveen-r/output/github-contribution-grid-snake-dark.svg" />
   </picture>
-
-  <br /><br />
-
-  <img src="profile/activity-graph.svg" alt="naviixraj's Animated Contribution Graph" />
 </div>
