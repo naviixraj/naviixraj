@@ -1,5 +1,3 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:2ea043&height=120&section=header&animation=fadeIn" alt="Header Wave" />
-
 <div align="center">
 
   <img src="profile/hero.gif" width="380" alt="Naveen Raj" />
@@ -156,16 +154,6 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 
 ---
 
-<h2 align="center">✍️ Random Dev Quote</h2>
-
-<div align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" alt="Dev Quote" />
-</div>
-
----
-
 <p align="center">
   <sub>✨ Created by <b>Naveen Raj</b> 🚀</sub>
 </p>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:2ea043&height=90&section=footer" alt="Footer Wave" />
