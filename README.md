@@ -42,17 +42,6 @@
 
 ---
 
-<h2 align="center">Featured Projects</h2>
-
-<div align="center">
-  <a href="https://sloganacademy.in"><img src="profile/project-slogon.svg" width="410" alt="Slogon Academy" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/naviixraj"><img src="profile/project-nextrack.svg" width="410" alt="NexTrack" /></a>
-  <br /><br />
-  <a href="https://github.com/naviixraj"><img src="profile/project-apex.svg" width="410" alt="Apex Motors" /></a>
-</div>
-
----
-
 <h2 align="center">Tech Stack</h2>
 
 <div align="center">
