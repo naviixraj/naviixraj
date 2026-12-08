@@ -12,6 +12,10 @@
     <sub>2nd-Year B.Tech / B.E. in Artificial Intelligence &amp; Data Science &nbsp;•&nbsp; Building scalable web apps, PWAs &amp; 3D experiences</sub>
   </p>
 
+  <br />
+
+  <img src="profile/hero.webp" width="400" alt="Naveen Raj Showcase" />
+
 </div>
 
 ---
