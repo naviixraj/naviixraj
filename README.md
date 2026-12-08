@@ -1,6 +1,7 @@
 <div align="center">
 
   <img src="profile/hero.gif" width="380" alt="Naveen Raj" />
+  <br />
 
   <h1>Hey, I'm Naveen Raj (Navii) 👋</h1>
 
@@ -13,9 +14,9 @@
   </p>
 
   <p>
-    <a href="https://github.com/naviixraj"><img src="https://img.shields.io/badge/GitHub-naviixraj-161b22?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-    <a href="https://linkedin.com/in/naviixraj"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-    <a href="https://in.pinterest.com/naveenraj7756/"><img src="https://img.shields.io/badge/Pinterest-Follow-BD081C?style=for-the-badge&logo=pinterest&logoColor=white" alt="Pinterest" /></a>
+    <a href="https://github.com/naviixraj"><img src="https://img.shields.io/badge/GitHub-naviixraj-161b22?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>&nbsp;
+    <a href="https://linkedin.com/in/naviixraj"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>&nbsp;
+    <a href="https://in.pinterest.com/naveenraj7756/"><img src="https://img.shields.io/badge/Pinterest-Follow-BD081C?style=for-the-badge&logo=pinterest&logoColor=white" alt="Pinterest" /></a>&nbsp;
     <a href="mailto:naveenraj7756@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   </p>
 
@@ -27,7 +28,7 @@
 
 ---
 
-### 🚀 About Me
+<h2 align="center">🚀 About Me</h2>
 
 I'm a 2nd-year **AI & Data Science** undergraduate focused on shipping full-stack web applications, Progressive Web Apps, and applied AI systems end to end.
 
@@ -155,6 +156,8 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
       <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/naviixraj/naviixraj/output/github-contribution-grid-snake-dark.svg" />
     </picture>
   </a>
+  <br />
+  <sub>Click the contribution grid to play the interactive snake ↗</sub>
 </div>
 
 ---
@@ -162,3 +165,5 @@ Currently scaling **Slogon Academy**, an online UGC NET/JRF CBT assessment porta
 <p align="center">
   <sub>✨ Created by <b>Naveen Raj</b> 🚀</sub>
 </p>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:2ea043&height=90&section=footer" alt="Footer Wave" />
