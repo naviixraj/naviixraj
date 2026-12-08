@@ -27,8 +27,8 @@ const navii = {
 [![Pinterest](https://img.shields.io/badge/Pinterest-161b22?style=for-the-badge&logo=pinterest&logoColor=E60023)](https://in.pinterest.com/naveenraj7756/)
 [![Email](https://img.shields.io/badge/Email-161b22?style=for-the-badge&logo=gmail&logoColor=EA4335)](mailto:naveenraj@example.com)
 
-    </td>
-  </tr>
+</td>
+</tr>
 </table>
 
 ---
