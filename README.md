@@ -22,7 +22,7 @@
 </div>
 
 <p align="right">
-  <img src="https://api.iconify.design/lucide/eye.svg?color=%23c9d1d9" width="15" height="15" align="absmiddle" alt="Views" /><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fnaviixraj&label=%20&labelColor=%230d1117&countColor=%230d1117&style=flat" align="absmiddle" alt="Profile Views" />
+  <img src="https://api.iconify.design/lucide/eye.svg?color=%23c9d1d9" width="12" height="12" align="absmiddle" alt="Views" /><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fnaviixraj&label=%20&labelColor=%230d1117&countColor=%230d1117&style=flat" height="16" align="absmiddle" alt="Profile Views" />
 </p>
 
 ---
